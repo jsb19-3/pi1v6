@@ -9,16 +9,16 @@
 #include <iostream>
 #include <string>
 #include <vector>
-
+#include <fstream>
 #include "Student.h"
 
 int main()
 {
-    std::vector<Student> studentList;;
+    std::vector<Student> studentList;
     Student student;
 
     char choice = ' ';
-    std::cout << "Wollen Sie die Liste selbst fuellen? (j)/(n) ";
+    /**  std::cout << "Wollen Sie die Liste selbst fuellen? (j)/(n) ";
     std::cin >> choice;
     std::cin.ignore(10, '\n');
 
@@ -35,7 +35,7 @@ int main()
         student = Student(23456, "Walter Rodenstock", "15.10.1963", "Wuellnerstr.9");
         studentList.push_back(student);
     }
-
+    */
     do
     {
         std::cout << "\nMenue:" << std::endl
@@ -46,7 +46,9 @@ int main()
                   << "(4): Datenbank in umgekehrter Reigenfolge ausgeben" << std::endl
                   << "(5): Datenelement loeschen" << std::endl
                   << "(6): Datenelement vorne hinzufuegen" << std::endl
+                  << "(7): Daten aus einer Datei einlesen" << std::endl
                   << "(0): Beenden" << std::endl;
+                  
         std::cin >> choice;
         std::cin.ignore(10, '\n');
 
@@ -84,10 +86,10 @@ int main()
                 {
                     if(!studentList.empty())
                     {
-                        student = studentList.dataFront();
+                        student = studentList.front();
                         std::cout << "Folgender Eintrag wurde geloescht:" << std::endl;
                         student.print();
-                        studentList.popFront();
+                        studentList.erase(studentList.begin());
                     }
                     else
                     {
@@ -173,9 +175,37 @@ int main()
                 std::cin.ignore(10, '\n');
 
                 student = Student(studentId, name, birthday, address);
-                studentList.insert((studentList.begin(), student);
+                studentList.insert(studentList.begin(), student);
             }
             break;
+            //Datenelement aus einer Datei einlesen
+            case '7':
+            {
+                std::string filename;
+                std::cout << "Geben sie den Datennamen ein: ";
+                std::getline(std::cin, filename);
+
+                std::ifstream inputFile(filename);
+                if(!inputFile)
+                {
+                    std::cout<<"Fehler beim Oeffnen der Datei.";
+                    break;
+                }
+
+                studentList.clear();
+
+                unsigned int studentId = 0;
+                std::string name, birthday, address;
+                while(inputFile>>studentId)
+                {
+                    inputFile.ignore(1, '\n');
+                    std::getline(inputFile, name);
+                    std::getline(inputFile, birthday);
+                    std::getline(inputFile, address);
+                    studentList.push_back(Student(studentId, name, birthday, address));
+                }
+                break;
+            }
 
         }
     }
