@@ -8,13 +8,13 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
 
-#include "List.h"
 #include "Student.h"
 
 int main()
 {
-    List studentList;
+    std::vector<Student> studentList;;
     Student student;
 
     char choice = ' ';
@@ -25,15 +25,15 @@ int main()
     if (choice != 'j')
     {
         student = Student(34567, "Harro Simoneit", "19.06.1971", "Am Markt 1");
-        studentList.pushBack(student);
+        studentList.push_back(student);
         student = Student(74567, "Vera Schmitt", "23.07.1982", "Gartenstr. 23");
-        studentList.pushBack(student);
+        studentList.push_back(student);
         student = Student(12345, "Siggi Baumeister", "23.04.1983", "Ahornstr.55");
-        studentList.pushBack(student);
+        studentList.push_back(student);
         student = Student(64567, "Paula Peters", "9.01.1981", "Weidenweg 12");
-        studentList.pushBack(student);
+        studentList.push_back(student);
         student = Student(23456, "Walter Rodenstock", "15.10.1963", "Wuellnerstr.9");
-        studentList.pushBack(student);
+        studentList.push_back(student);
     }
 
     do
@@ -75,7 +75,7 @@ int main()
 
                     student = Student(studentId, name, birthday, address);
 
-                    studentList.pushBack(student);
+                    studentList.push_back(student);
                 }
                 break;
 
@@ -101,7 +101,10 @@ int main()
                 if(!studentList.empty())
                 {
                     std::cout << "Inhalt der Liste in fortlaufender Reihenfolge:" << std::endl;
-                    studentList.printForward();
+                    for (std::vector<Student>::iterator it = studentList.begin(); it != studentList.end(); ++it)
+                    {
+                        it->print();
+                    }
                 }
                 else
                 {
@@ -121,7 +124,10 @@ int main()
                 if(!studentList.empty())
                 {
                     std::cout << "Inhalt der Liste in umgekehrter Reihenfolge:" << std::endl;
-                    studentList.printBackward();
+                    for (std::vector<Student>::reverse_iterator it = studentList.rbegin(); it != studentList.rend(); ++it)
+                    {
+                        it->print();
+                    }
                 }
                 else
                 {
@@ -135,7 +141,14 @@ int main()
                     std::cout << "Bitte geben Sie die Matrikelnummer des Studenten ein: ";
                     std::cin >> matrikelnummer;
                     std::cin.ignore(10, '\n');
-                    studentList.deleteMatrikelnummer(matrikelnummer);
+                    for (auto it = studentList.begin(); it != studentList.end(); ++it)
+                    {
+                        if (it->getStudentId() == matrikelnummer)
+                        {
+                            studentList.erase(it);
+                            break;
+                        }
+                    }
                 }
                 break;
             //Datenelement vorne hinzufuegen
@@ -160,7 +173,7 @@ int main()
                 std::cin.ignore(10, '\n');
 
                 student = Student(studentId, name, birthday, address);
-                studentList.pushFront(student);
+                studentList.insert((studentList.begin(), student);
             }
             break;
 
