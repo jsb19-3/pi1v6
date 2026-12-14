@@ -140,6 +140,12 @@ int main()
             //Datenelement nach Matrikelnummer loeschen
             case '5':
                 {
+                    if(studentList.empty())
+                    {
+                        std::cout<<"Die Liste ist leer!\n";
+                        break;
+                    }
+
                     unsigned int matrikelnummer = 0;
                     std::cout << "Bitte geben Sie die Matrikelnummer des Studenten ein: ";
                     std::cin >> matrikelnummer;
