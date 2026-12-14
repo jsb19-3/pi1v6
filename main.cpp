@@ -47,6 +47,7 @@ int main()
                   << "(5): Datenelement loeschen" << std::endl
                   << "(6): Datenelement vorne hinzufuegen" << std::endl
                   << "(7): Daten aus einer Datei einlesen" << std::endl
+                  << "(8): Daten in eine Datei sichern" << std::endl
                   << "(0): Beenden" << std::endl;
                   
         std::cin >> choice;
@@ -188,7 +189,7 @@ int main()
                 std::ifstream inputFile(filename);
                 if(!inputFile)
                 {
-                    std::cout<<"Fehler beim Oeffnen der Datei.";
+                    std::cout<<"Fehler beim Oeffnen der Datei.\n";
                     break;
                 }
 
@@ -203,6 +204,35 @@ int main()
                     std::getline(inputFile, birthday);
                     std::getline(inputFile, address);
                     studentList.push_back(Student(studentId, name, birthday, address));
+                }
+                break;
+            }
+            //Daten in eine Datei sichern
+            case '8':
+            {
+                if(studentList.empty())
+                {
+                    std::cout<<"Die Liste ist leer!\n";
+                    break;
+                }
+
+                std::string filename;
+                std::cout << "Geben sie den Datennamen ein: ";
+                std::getline(std::cin, filename);
+
+                std::ofstream outputFile(filename);
+                if(!outputFile)
+                {
+                    std::cout<<"Fehler beim Oeffnen der Datei.\n";
+                    break;
+                }
+
+                for(auto it = studentList.begin(); it != studentList.end(); ++it)
+                {
+                    outputFile << it->getStudentId()<< std::endl;
+                    outputFile << it->getName() << std::endl;
+                    outputFile << it->getBirthday() << std::endl;
+                    outputFile << it->getAddress() << std::endl;
                 }
                 break;
             }
